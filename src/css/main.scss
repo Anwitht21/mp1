@@ -401,6 +401,10 @@ body {
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    
+    .project-img {
+      transform: scale(1.05);
+    }
   }
 }
 
@@ -408,6 +412,14 @@ body {
   height: 200px;
   background: linear-gradient(135deg, $primary-color, $accent-color);
   @include flex-center;
+  overflow: hidden;
+  
+  .project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
   
   .project-placeholder {
     font-size: 4rem;
@@ -488,6 +500,28 @@ body {
     &.carousel-btn-next {
       right: 10px;
     }
+  }
+}
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.carousel-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(37, 99, 235, 0.3);
+  cursor: pointer;
+  @include transition();
+  
+  &.active, &:hover {
+    background: $primary-color;
+    transform: scale(1.2);
   }
 }
 
@@ -772,6 +806,13 @@ body {
   @include flex-center;
   border-radius: 0.5rem;
   margin-bottom: 1.5rem;
+  overflow: hidden;
+  
+  .modal-project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   
   .modal-placeholder {
     font-size: 4rem;

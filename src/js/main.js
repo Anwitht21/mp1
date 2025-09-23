@@ -177,6 +177,7 @@ class Carousel {
     this.slides = document.querySelectorAll('.carousel-slide');
     this.prevBtn = document.querySelector('.carousel-btn-prev');
     this.nextBtn = document.querySelector('.carousel-btn-next');
+    this.indicators = document.querySelectorAll('.carousel-indicator');
     this.currentSlide = 0;
     this.totalSlides = this.slides.length;
   }
@@ -191,6 +192,11 @@ class Carousel {
   setupEventListeners() {
     this.prevBtn.addEventListener('click', () => this.prevSlide());
     this.nextBtn.addEventListener('click', () => this.nextSlide());
+
+    // Indicator click handlers
+    this.indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => this.goToSlide(index));
+    });
 
     this.startAutoPlay();
     
@@ -214,9 +220,19 @@ class Carousel {
     this.updateCarousel();
   }
 
+  goToSlide(slideIndex) {
+    this.currentSlide = slideIndex;
+    this.updateCarousel();
+  }
+
   updateCarousel() {
     const translateX = -this.currentSlide * 100;
     this.track.style.transform = `translateX(${translateX}%)`;
+    
+    // Update indicators
+    this.indicators.forEach((indicator, index) => {
+      indicator.classList.toggle('active', index === this.currentSlide);
+    });
   }
 
   startAutoPlay() {
@@ -263,7 +279,14 @@ class Modal {
   open(projectData) {
     this.title.textContent = projectData.title;
     this.description.textContent = projectData.description;
-    this.placeholder.textContent = projectData.emoji;
+    
+    // Set the modal image
+    const modalImg = document.getElementById('modal-img');
+    const projectIndex = projectData.technologies.indexOf('Python') !== -1 ? 
+      (projectData.title.includes('Rocket') ? 0 : 3) :
+      (projectData.title.includes('AI') ? 1 : 2);
+    modalImg.src = `assets/project${projectIndex + 1}.jpg`;
+    modalImg.alt = projectData.title;
     
     this.tags.innerHTML = '';
     projectData.technologies.forEach(tech => {
